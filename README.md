@@ -54,6 +54,15 @@ ships a broken form.
 `/` (the one-pager) · `/contact.html` · `/privacy-policy.html` · `/404.html` ·
 `/rxr.html` (unlinked easter egg, reached from the footer monogram).
 
+## Copy source
+
+Section copy (hero, thesis, approach, platform, positioning line, band
+pillars) is integrated from the fund-narrative prototype at
+rauxmont-capital-site.vercel.app — its prototype meta-commentary ("draft
+positioning line", "translate into Framer", compliance reminder) was
+deliberately excluded. Stats, perspectives quotes, FAQ and legal footer carry
+over from the original live site, elevated to institutional register.
+
 ## Deliberate content departures from the live site
 
 - Copy elevated to institutional register (SPV/SAFE "Initiatives" → Platform
