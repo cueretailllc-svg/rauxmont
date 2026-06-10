@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rauxmont Capital — Growth-Stage Venture</title>
+  <meta name="description" content="Rauxmont Capital is a growth-stage venture firm. We originate, underwrite and structure positions in category-defining private companies — access that does not reach the open market." />
+  <link rel="canonical" href="https://rauxmontcapital.com" />
+  <meta property="og:title" content="Rauxmont Capital" />
+  <meta property="og:description" content="Growth-stage capital for companies changing the world." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Instrument+Sans:wght@400;500&family=Geist:wght@400;500;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#firm">Skip to content</a>
+
+  <!-- Intro overlay (first visit per session; 2.8s hard cap) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">Rauxmont Capital</div>
+    <svg class="intro-arcs" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M -50 480 Q 500 120 1050 420" fill="none" />
+      <path d="M -50 200 Q 500 520 1050 140" fill="none" />
+    </svg>
+    <div class="intro-counter" data-intro-counter>00</div>
+    <button class="intro-skip" type="button" data-intro-skip>SKIP &rarr;</button>
+  </div>
+
+  <!-- Fixed full-page WebGL canvas: z-1; section surfaces z-0; all content z>=2 -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Fixed header -->
+  <header class="bar" id="bar">
+    <a class="bar-mark" href="#top" data-cursor>Rauxmont Capital</a>
+    <div class="bar-rule"><span class="bar-spy" data-spy-out>RAUXMONT</span></div>
+    <a class="bar-contact" href="#contact" data-cursor>CONTACT US &rarr;</a>
+    <button class="bar-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Menu overlay -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <ol class="menu-list">
+      <li><a href="#firm" data-menu-link><i>01</i><span>The Firm</span></a></li>
+      <li><a href="#mandate" data-menu-link><i>02</i><span>Mandate</span></a></li>
+      <li><a href="#network" data-menu-link><i>03</i><span>Network</span></a></li>
+      <li><a href="#strategies" data-menu-link><i>04</i><span>Strategies</span></a></li>
+      <li><a href="#platform" data-menu-link><i>05</i><span>Platform</span></a></li>
+      <li><a href="#perspectives" data-menu-link><i>06</i><span>Perspectives</span></a></li>
+      <li><a href="#faq" data-menu-link><i>07</i><span>FAQ</span></a></li>
+      <li><a href="#contact" data-menu-link><i>08</i><span>Contact</span></a></li>
+    </ol>
+    <div class="menu-foot">
+      <a href="/contact.html">CONTACT PAGE</a>
+      <a href="/privacy-policy.html">PRIVACY POLICY</a>
+      <a href="mailto:rohan@rauxmontcapital.com">ROHAN@RAUXMONTCAPITAL.COM</a>
+      <a href="mailto:kieran@rauxmontcapital.com">KIERAN@RAUXMONTCAPITAL.COM</a>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="hero" data-spy="RAUXMONT" data-act="hero">
+      <div class="grid-overlay" aria-hidden="true"></div>
+      <div class="hero-inner content">
+        <p class="eyebrow reveal-wipe" data-reveal>TRUSTED BY LEADING FUNDS, INSTITUTIONS &amp; FAMILY OFFICES</p>
+        <h1 class="display hero-h1">
+          <span class="line" data-reveal>GROWTH-STAGE</span>
+          <span class="line" data-reveal>CAPITAL FOR</span>
+          <span class="line" data-reveal>COMPANIES</span>
+          <span class="line" data-reveal>CHANGING THE <em class="serif">world.</em></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-sub" data-reveal>Rauxmont Capital structures access to cutting-edge private companies shaping the next generation &mdash; for investors who operate at institutional scale.</p>
+          <a class="pill pill-dark" href="#contact" data-reveal data-cursor>Start the conversation &rarr;</a>
+        </div>
+        <span class="hero-scroll mono-label" data-reveal>SCROLL</span>
+      </div>
+      <div class="hero-drag" data-globe-drag aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 2. BRAND BAND ============ -->
+    <!-- Per design review: the live site's J.P.Morgan / Fidelity / Alexander Capital / Rho
+         logo strip implies relationships that need written confirmation to publish.
+         Re-enable by swapping the marquee content for the commented block below. -->
+    <section class="band" id="band" aria-label="Rauxmont Capital">
+      <div class="marquee" data-marquee>
+        <div class="marquee-track">
+          <span class="band-item">RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> </span>
+          <span class="band-item" aria-hidden="true">RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> RAUXMONT CAPITAL <i>&#9632;</i> </span>
+        </div>
+      </div>
+      <!-- <span class="band-item">J.P. MORGAN <i>&#9632;</i> FIDELITY <i>&#9632;</i> ALEXANDER CAPITAL <i>&#9632;</i> RHO <i>&#9632;</i> </span> -->
+    </section>
+
+    <!-- ============ 3. THE FIRM ============ -->
+    <section class="sec sec-paper" id="firm" data-spy="01 — THE FIRM">
+      <div class="split split-48 content">
+        <div class="split-l">
+          <p class="mono-label eyebrow-num" data-reveal>01 &mdash; THE FIRM</p>
+          <h2 class="display display-md stack">
+            <span class="line" data-parallax data-speed="-24">PRIVATE</span>
+            <span class="line" data-parallax data-speed="-10">MARKETS.</span>
+            <span class="line" data-parallax data-speed="6">INSTITUTIONAL</span>
+            <span class="line serif-line" data-parallax data-speed="14"><em class="serif">discipline.</em></span>
+          </h2>
+        </div>
+        <div class="split-r">
+          <p class="lead" data-reveal>Rauxmont Capital is a growth-stage venture firm. We originate, underwrite and structure positions in category-defining private companies &mdash; access that does not reach the open market.</p>
+          <p class="body-soft" data-reveal>Our partners include institutional funds, family offices and sovereign-affiliated investors. We hold ourselves to one standard: theirs.</p>
+          <div class="mini-rows" data-reveal-group>
+            <div class="mini-row" data-reveal><span class="mono-label">FOUNDED</span><span>Rauxmont Capital LLC</span></div>
+            <div class="mini-row" data-reveal><span class="mono-label">FOCUS</span><span>Pre-IPO &amp; growth-stage equity</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. MANDATE (dark) ============ -->
+    <section class="sec sec-dark" id="mandate" data-spy="02 — MANDATE" data-dark-bg>
+      <div class="ticker" aria-hidden="true">
+        <div class="marquee" data-marquee>
+          <div class="marquee-track">
+            <span class="ticker-item">FRONTIER AI <i>&#9632;</i> AEROSPACE &amp; DEFENSE <i>&#9632;</i> FINTECH <i>&#9632;</i> ENTERPRISE SOFTWARE <i>&#9632;</i> HEALTHCARE &amp; LIFE SCIENCES <i>&#9632;</i> ENERGY TRANSITION <i>&#9632;</i> SPACE &amp; ROBOTICS <i>&#9632;</i> CYBERSECURITY <i>&#9632;</i> DIGITAL INFRASTRUCTURE <i>&#9632;</i> </span>
+            <span class="ticker-item" aria-hidden="true">FRONTIER AI <i>&#9632;</i> AEROSPACE &amp; DEFENSE <i>&#9632;</i> FINTECH <i>&#9632;</i> ENTERPRISE SOFTWARE <i>&#9632;</i> HEALTHCARE &amp; LIFE SCIENCES <i>&#9632;</i> ENERGY TRANSITION <i>&#9632;</i> SPACE &amp; ROBOTICS <i>&#9632;</i> CYBERSECURITY <i>&#9632;</i> DIGITAL INFRASTRUCTURE <i>&#9632;</i> </span>
+          </div>
+        </div>
+      </div>
+      <div class="content sec-pad">
+        <p class="mono-label eyebrow-num" data-reveal>02 &mdash; MANDATE</p>
+        <h2 class="display display-lg statement reveal-wipe" data-reveal>DEFINING STABILITY AND PERFORMANCE THROUGH PRE&#8209;IPO <em class="serif">deal&nbsp;flow.</em></h2>
+        <p class="body-soft statement-sub" data-reveal>Long-standing relationships with founders, lead investors and selling shareholders give the firm privileged access to pre-IPO and growth-stage transactions &mdash; sourced globally, underwritten centrally, and offered to our partners with full transparency of terms.</p>
+      </div>
+      <div class="stats" data-reveal-group>
+        <div class="stat" data-reveal>
+          <span class="stat-num"><span data-count data-target="15">0</span>+</span>
+          <span class="mono-label">INSTITUTIONAL PARTNERS</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-num">$<span data-count data-target="10">0</span>M</span>
+          <span class="mono-label">AVERAGE INVESTMENT SIZE</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-num">$<span data-count data-target="1" data-decimals="1">0</span>B+</span>
+          <span class="mono-label">IN OPPORTUNITIES AVAILABLE</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-num"><span data-count data-target="250">0</span>+</span>
+          <span class="mono-label">ACTIVE INVESTORS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. GLOBAL NETWORK (dark) ============ -->
+    <section class="sec sec-dark sec-network" id="network" data-spy="03 — NETWORK" data-dark-bg data-act="network">
+      <div class="split split-57 content">
+        <div class="split-l">
+          <p class="mono-label eyebrow-num" data-reveal>03 &mdash; NETWORK</p>
+          <h3 class="display display-sm" data-reveal>SOURCED GLOBALLY. UNDERWRITTEN <em class="serif">centrally.</em></h3>
+          <p class="body-soft" data-reveal>Deal flow originates where companies are built &mdash; the network spans North America, Europe, the Gulf and Asia. Every opportunity converges on a single underwriting standard before it reaches our partners.</p>
+          <div class="mini-rows" data-reveal-group>
+            <div class="mini-row" data-reveal><span class="mono-label">PRIMARY ROUNDS</span><span>Direct allocations</span></div>
+            <div class="mini-row" data-reveal><span class="mono-label">SECONDARIES</span><span>Shareholder liquidity</span></div>
+            <div class="mini-row" data-reveal><span class="mono-label">CO-INVESTMENT</span><span>Alongside lead investors</span></div>
+          </div>
+        </div>
+        <div class="split-r network-stage">
+          <div class="globe-anchor" data-globe-anchor data-globe-drag aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. STRATEGIES ============ -->
+    <section class="sec sec-paper" id="strategies" data-spy="04 — STRATEGIES">
+      <div class="sec-head content">
+        <p class="mono-label eyebrow-num" data-reveal>04 &mdash; STRATEGIES</p>
+        <h2 class="display display-md" data-reveal>STRATEGIES</h2>
+        <p class="body-soft" data-reveal>Three disciplines. One standard of opportunity.</p>
+      </div>
+      <div class="cards-3" data-reveal-group>
+        <article class="card" data-reveal data-cursor>
+          <span class="card-num">01</span>
+          <h3 class="card-title">ACCESS</h3>
+          <p>Privileged entry into oversubscribed pre-IPO and growth-stage rounds, built on long-standing relationships with founders, lead investors and existing shareholders.</p>
+        </article>
+        <article class="card" data-reveal data-cursor>
+          <span class="card-num">02</span>
+          <h3 class="card-title">DILIGENCE</h3>
+          <p>Every company is underwritten against a disciplined institutional framework &mdash; financial performance, market position, governance and a credible path to liquidity &mdash; before it is ever presented to our partners.</p>
+        </article>
+        <article class="card" data-reveal data-cursor>
+          <span class="card-num">03</span>
+          <h3 class="card-title">ALIGNMENT</h3>
+          <p>Rauxmont participates in the opportunities it structures. Terms are identical for the firm and its partners; outcomes are shared, never advised.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 7. PLATFORM ============ -->
+    <section class="sec sec-paper" id="platform" data-spy="05 — PLATFORM">
+      <div class="sec-head content">
+        <p class="mono-label eyebrow-num" data-reveal>05 &mdash; PLATFORM</p>
+        <h2 class="display display-md" data-reveal>THE PLATFORM</h2>
+        <p class="body-soft" data-reveal>Institutional infrastructure behind every transaction.</p>
+      </div>
+      <div class="cards-2x2" data-reveal-group>
+        <article class="cell" data-reveal>
+          <span class="chip">STRUCTURING</span>
+          <h3 class="card-title">VEHICLE ARCHITECTURE</h3>
+          <p>Purpose-built investment vehicles with institutional-grade administration, custody and governance &mdash; structured per transaction, documented to fund standards.</p>
+        </article>
+        <article class="cell" data-reveal>
+          <span class="chip">NETWORK</span>
+          <h3 class="card-title">EXPERT COUNSEL</h3>
+          <p>Sector specialists, senior operators and former founders inform every underwriting decision and sit alongside the firm through the life of a position.</p>
+        </article>
+        <article class="cell" data-reveal>
+          <span class="chip">RESEARCH</span>
+          <h3 class="card-title">COVERAGE &amp; MONITORING</h3>
+          <p>Continuous coverage of held positions and target sectors &mdash; company performance, secondary pricing and liquidity windows &mdash; reported to partners on a regular cadence.</p>
+        </article>
+        <article class="cell" data-reveal>
+          <span class="chip">GOVERNANCE</span>
+          <h3 class="card-title">REPORTING &amp; CONTROLS</h3>
+          <p>Clear documentation, defined decision rights and transparent economics on every vehicle. Partners see what the firm sees.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 8. PERSPECTIVES ============ -->
+    <section class="sec sec-paper" id="perspectives" data-spy="06 — PERSPECTIVES">
+      <div class="sec-head content">
+        <p class="mono-label eyebrow-num" data-reveal>06 &mdash; PERSPECTIVES</p>
+      </div>
+      <div class="quotes" data-reveal-group>
+        <figure class="quote" data-reveal>
+          <blockquote class="serif">&ldquo;Rauxmont has an unmatched ability to surface opportunities that simply are not visible through traditional channels. Their global network and proactive sourcing make them one of the most connected platforms I have worked with in the private markets.&rdquo;</blockquote>
+          <figcaption><span class="mono-label">PETER KASSARIS</span><span>Private Investor</span></figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote class="serif">&ldquo;Working with Rauxmont feels less like engaging a firm and more like gaining access to a deeply embedded ecosystem. Their team consistently brings thoughtful introductions, high-quality deal flow, and a level of responsiveness that stands out in this space.&rdquo;</blockquote>
+          <figcaption><span class="mono-label">BROCK ALPHER</span><span>Founder</span></figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote class="serif">&ldquo;Rauxmont is building something special. Their combination of youth, institutional discipline, and international reach gives them a unique edge in connecting the right people to the right opportunities at exactly the right time.&rdquo;</blockquote>
+          <figcaption><span class="mono-label">AMAN PATEL</span><span>Managing Partner, Family Office</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 9. FAQ ============ -->
+    <section class="sec sec-paper" id="faq" data-spy="07 — FAQ">
+      <div class="sec-head content">
+        <p class="mono-label eyebrow-num" data-reveal>07 &mdash; FAQ</p>
+        <h2 class="display display-md" data-reveal>ANSWERS FOR <em class="serif">partners.</em></h2>
+      </div>
+      <div class="faq" data-reveal-group>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1" data-cursor>
+            <span class="card-num">01</span>
+            <span class="faq-t">IS RAUXMONT CAPITAL A BROKER-DEALER?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+            <p>No. Rauxmont Capital is not a registered broker-dealer or investment adviser. The firm structures and manages proprietary investment vehicles in which qualified investors may elect to participate.</p>
+          </div>
+        </div>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2" data-cursor>
+            <span class="card-num">02</span>
+            <span class="faq-t">WHO INVESTS WITH RAUXMONT?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+            <p>Our partners include institutional funds, family offices and sovereign-affiliated investors, alongside a limited number of qualified private investors introduced to the firm.</p>
+          </div>
+        </div>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3" data-cursor>
+            <span class="card-num">03</span>
+            <span class="faq-t">WHO QUALIFIES TO PARTICIPATE?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+            <p>Participation is limited to investors who meet applicable accreditation and qualification standards in their jurisdiction. Qualification is confirmed before any opportunity is shared.</p>
+          </div>
+        </div>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4" data-cursor>
+            <span class="card-num">04</span>
+            <span class="faq-t">HOW DOES PARTICIPATION BEGIN?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+            <p>By introduction. Contact the firm to begin a qualification conversation; there is no public subscription process.</p>
+          </div>
+        </div>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5" data-cursor>
+            <span class="card-num">05</span>
+            <span class="faq-t">DOES THE FIRM PROVIDE INVESTMENT ADVICE?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+            <p>No. Nothing the firm publishes constitutes investment, legal or tax advice. Partners are expected to rely on their own counsel and judgment.</p>
+          </div>
+        </div>
+        <div class="faq-row" data-reveal>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6" data-cursor>
+            <span class="card-num">06</span>
+            <span class="faq-t">HOW ARE COMPANIES SELECTED?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+            <p>Through the firm&rsquo;s underwriting framework: financial performance, market position, governance quality and a credible path to liquidity. The overwhelming majority of opportunities reviewed are declined.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. PROCESS GHOST MARQUEE (dark) ============ -->
+    <section class="sec sec-dark ghost" id="process" data-dark-bg aria-hidden="true">
+      <div class="marquee" data-marquee>
+        <div class="marquee-track">
+          <span class="ghost-item">SOURCE &mdash; UNDERWRITE &mdash; STRUCTURE &mdash; DEPLOY &mdash; STEWARD &mdash; EXIT &mdash;&nbsp;</span>
+          <span class="ghost-item" aria-hidden="true">SOURCE &mdash; UNDERWRITE &mdash; STRUCTURE &mdash; DEPLOY &mdash; STEWARD &mdash; EXIT &mdash;&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. CONTACT (dark) ============ -->
+    <section class="sec sec-dark sec-contact" id="contact" data-spy="08 — CONTACT" data-dark-bg data-act="contact">
+      <div class="content sec-pad">
+        <p class="mono-label eyebrow-num" data-reveal>08 &mdash; CONTACT</p>
+        <h2 class="display display-xl contact-h" data-parallax-x data-speed="50">START THE <em class="serif">conversation.</em></h2>
+        <div class="split split-66">
+          <div class="split-l">
+            <div class="mini-rows" data-reveal-group>
+              <div class="mini-row" data-reveal><span class="mono-label">INSTITUTIONAL INQUIRIES</span><a href="mailto:rohan@rauxmontcapital.com" data-cursor>rohan@rauxmontcapital.com</a></div>
+              <div class="mini-row" data-reveal><span class="mono-label">PARTNERSHIPS</span><a href="mailto:kieran@rauxmontcapital.com" data-cursor>kieran@rauxmontcapital.com</a></div>
+              <div class="mini-row" data-reveal><span class="mono-label">FULL CONTACT PAGE</span><a href="/contact.html" data-cursor>contact &rarr;</a></div>
+            </div>
+          </div>
+          <div class="split-r">
+            <form class="form" data-form data-form-subject="Rauxmont site inquiry" data-reveal>
+              <label><span class="mono-label">NAME *</span><input name="name" type="text" required autocomplete="name" /></label>
+              <label><span class="mono-label">FIRM</span><input name="firm" type="text" autocomplete="organization" /></label>
+              <label><span class="mono-label">EMAIL *</span><input name="email" type="email" required autocomplete="email" /></label>
+              <label><span class="mono-label">MESSAGE *</span><textarea name="message" rows="4" required></textarea></label>
+              <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" aria-hidden="true" />
+              <button class="pill pill-light" type="submit" data-cursor>Send inquiry &rarr;</button>
+              <p class="form-note" data-form-note aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. FOOTER ============ -->
+    <footer class="foot" id="footer">
+      <div class="content foot-grid">
+        <div class="foot-news">
+          <p class="mono-label">BRIEFINGS</p>
+          <p class="body-soft">Occasional letters on private growth markets. No noise.</p>
+          <form class="form form-inline" data-form data-form-subject="Rauxmont briefing signup">
+            <label class="news-label"><span class="mono-label">ENTER YOUR EMAIL *</span><input name="email" type="email" required placeholder="you@firm.com" autocomplete="email" /></label>
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" aria-hidden="true" />
+            <button class="pill pill-dark" type="submit" data-cursor>Join &rarr;</button>
+            <p class="form-note" data-form-note aria-live="polite"></p>
+          </form>
+          <p class="foot-fine">By subscribing you agree to our <a href="/privacy-policy.html">Privacy Policy</a> and consent to receive updates from the firm.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div class="foot-col">
+            <p class="mono-label">NAVIGATION</p>
+            <a href="#firm">The Firm</a>
+            <a href="#mandate">Mandate</a>
+            <a href="#strategies">Strategies</a>
+            <a href="#platform">Platform</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="foot-col">
+            <p class="mono-label">INFORMATION</p>
+            <a href="/contact.html">Contact page</a>
+            <a href="/privacy-policy.html">Privacy Policy</a>
+          </div>
+          <div class="foot-col">
+            <p class="mono-label">SOCIALS</p>
+            <a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a>
+          </div>
+        </nav>
+      </div>
+      <div class="content foot-legal">
+        <p>Rauxmont Capital LLC is not a registered broker-dealer, investment adviser, or funding portal. Information on this site is provided for general informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security. Any such offer is made only through definitive transaction documents to qualified investors.</p>
+        <p>Private investments are speculative, illiquid, and involve a high degree of risk, including the possible loss of the entire investment. Past performance is not indicative of future results.</p>
+        <p>Certain statements on this site constitute forward-looking statements. Such statements reflect the firm&rsquo;s views as of the date made and are subject to change without notice. No representation is made as to their accuracy or completeness.</p>
+        <p>Access to investment opportunities is restricted to persons meeting applicable accreditation and qualification requirements. Nothing on this site constitutes investment, legal, accounting or tax advice.</p>
+      </div>
+      <div class="content foot-base">
+        <span class="foot-mark serif">Rauxmont Capital <a class="foot-rxr" href="/rxr.html" aria-label="RXR" data-cursor>&#10093;&#10093;</a></span>
+        <span>&copy; 2026 Rauxmont Capital LLC. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

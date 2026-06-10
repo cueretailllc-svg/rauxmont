@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Rauxmont Capital</title>
+  <meta name="description" content="Talk to the firm. We respond to qualified inquiries within two business days." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Instrument+Sans:wght@400;500&family=Geist:wght@400;500;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/page.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="bar" id="bar">
+    <a class="bar-mark" href="/" data-cursor>Rauxmont Capital</a>
+    <div class="bar-rule"><span class="bar-spy">CONTACT</span></div>
+    <a class="bar-contact" href="mailto:rohan@rauxmontcapital.com" data-cursor>EMAIL US &rarr;</a>
+  </header>
+
+  <main id="main" class="page">
+    <section class="sec sec-paper page-head">
+      <div class="grid-overlay" aria-hidden="true"></div>
+      <div class="content sec-pad">
+        <p class="mono-label eyebrow-num" data-reveal>CONTACT</p>
+        <h1 class="display display-lg" data-reveal>TALK TO THE <em class="serif">firm.</em></h1>
+      </div>
+    </section>
+    <section class="sec sec-paper">
+      <div class="split split-57 content">
+        <div class="split-l">
+          <div class="mini-rows" data-reveal-group>
+            <div class="mini-row" data-reveal><span class="mono-label">INSTITUTIONAL INQUIRIES</span><a href="mailto:rohan@rauxmontcapital.com" data-cursor>rohan@rauxmontcapital.com</a></div>
+            <div class="mini-row" data-reveal><span class="mono-label">PARTNERSHIPS</span><a href="mailto:kieran@rauxmontcapital.com" data-cursor>kieran@rauxmontcapital.com</a></div>
+            <div class="mini-row" data-reveal><span class="mono-label">RESPONSE</span><span>We respond to qualified inquiries within two business days.</span></div>
+          </div>
+        </div>
+        <div class="split-r">
+          <form class="form" data-form data-form-subject="Rauxmont contact page inquiry" data-reveal>
+            <label><span class="mono-label">NAME *</span><input name="name" type="text" required autocomplete="name" /></label>
+            <label><span class="mono-label">FIRM</span><input name="firm" type="text" autocomplete="organization" /></label>
+            <label><span class="mono-label">EMAIL *</span><input name="email" type="email" required autocomplete="email" /></label>
+            <label><span class="mono-label">INQUIRY TYPE</span>
+              <select name="inquiry_type">
+                <option>Institutional LP</option>
+                <option>Family Office</option>
+                <option>Founder or Company</option>
+                <option>Press</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label><span class="mono-label">MESSAGE *</span><textarea name="message" rows="6" required></textarea></label>
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" aria-hidden="true" />
+            <button class="pill pill-dark" type="submit" data-cursor>Send inquiry &rarr;</button>
+            <p class="form-note" data-form-note aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <footer class="foot foot-min">
+      <div class="content foot-base">
+        <span class="foot-mark serif"><a href="/" data-cursor>&larr; Rauxmont Capital</a></span>
+        <span>&copy; 2026 Rauxmont Capital LLC. All rights reserved.</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
