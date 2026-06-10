@@ -8,13 +8,6 @@ export function initForms() {
     const note = form.querySelector('[data-form-note]')
     const subject = form.dataset.formSubject || 'Rauxmont site inquiry'
 
-    if (!KEY) {
-      const hint = document.createElement('p')
-      hint.className = 'form-note'
-      hint.textContent = `Direct line: ${FALLBACK_TO}`
-      form.appendChild(hint)
-    }
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
       const data = Object.fromEntries(new FormData(form).entries())
