@@ -72,6 +72,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   letter-spacing: -0.04em;
   line-height: 0.94;
 }
+/* no widows in multi-line headings (stacked .line spans are unaffected) */
+.statement, .statement-line, .sec-head .display, .faq-t, .card-title { text-wrap: balance; }
 .display .serif, .serif { font-family: var(--font-serif); }
 .display em.serif {
   font-style: italic; text-transform: lowercase;
@@ -135,6 +137,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 .split.content { padding-left: 0; padding-right: 0; }
 .stack .line { will-change: transform; }
+/* stacked headings size to their own column so long words (ENTREPRENEURIAL)
+   never overflow the 4-col cell — cqw tracks the column, not the viewport */
+.split-48 .split-l { container-type: inline-size; }
+.split-48 .stack { font-size: clamp(24px, 10.6cqw, 52px); }
 
 .mini-rows { margin-top: clamp(28px, 4vw, 48px); }
 .mini-row {
@@ -284,7 +290,7 @@ html.has-cursor .cursor { display: block; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px;
   margin-top: clamp(28px, 4.5vh, 52px);
 }
-.hero-sub { color: var(--ink-70); max-width: 30em; font-size: clamp(15px, 1.3vw, 18px); }
+.hero-sub { color: var(--ink-70); max-width: 30em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
 .hero-ctas { display: flex; align-items: center; gap: 16px 32px; flex-wrap: wrap; }
 .hero-more { letter-spacing: 0.2em; padding: 8px 0; }
 .hero-more:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -427,6 +433,7 @@ html.has-cursor .cursor { display: block; }
   width: 100%; display: flex; align-items: center; gap: clamp(16px, 3vw, 40px);
   padding: clamp(20px, 2.6vw, 34px) var(--pad-x); text-align: left;
 }
+.faq-q .card-num { flex: 0 0 26px; }
 .faq-t {
   flex: 1; font-family: var(--font-display); text-transform: uppercase;
   font-size: clamp(17px, 2vw, 27px); letter-spacing: -0.02em; line-height: 1.15;
@@ -443,7 +450,8 @@ html.has-cursor .cursor { display: block; }
 .faq-row.is-open .faq-plus { transform: rotate(45deg); }
 .faq-a { overflow: hidden; max-height: 0; transition: max-height 0.5s var(--ease-wipe); }
 .faq-a p {
-  padding: 0 var(--pad-x) clamp(24px, 3vw, 40px) calc(var(--pad-x) + 13px + clamp(16px, 3vw, 40px));
+  /* indent = pad-x + fixed num width + row gap, so answers align with question text */
+  padding: 0 var(--pad-x) clamp(24px, 3vw, 40px) calc(var(--pad-x) + 26px + clamp(16px, 3vw, 40px));
   max-width: 44em; color: var(--ink-70); transition: color 0.3s;
 }
 
@@ -493,7 +501,7 @@ html.has-cursor .cursor { display: block; }
 .foot-col .mono-label { margin-bottom: 8px; }
 .foot-col a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot-legal { display: grid; gap: 14px; padding-top: 28px; padding-bottom: 28px; border-top: 1px solid var(--hairline-l); }
-.foot-legal p { font-size: 12.5px; line-height: 1.55; color: var(--ink-70); }
+.foot-legal p { font-size: 12.5px; line-height: 1.6; color: var(--ink-70); max-width: 75em; }
 .foot-base {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
   padding-top: 22px; padding-bottom: 26px; border-top: 1px solid var(--hairline-l);
