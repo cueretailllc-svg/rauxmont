@@ -4,12 +4,16 @@ export function initAccordion() {
   const rows = [...document.querySelectorAll('.faq-row')]
   if (!rows.length) return
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   function close(row) {
     row.classList.remove('is-open')
     row.querySelector('.faq-q').setAttribute('aria-expanded', 'false')
     const a = row.querySelector('.faq-a')
     a.style.maxHeight = '0'
-    a.addEventListener('transitionend', () => { if (!row.classList.contains('is-open')) a.hidden = true }, { once: true })
+    // reduced motion kills the transition, so transitionend never fires
+    if (reduced) a.hidden = true
+    else a.addEventListener('transitionend', () => { if (!row.classList.contains('is-open')) a.hidden = true }, { once: true })
   }
 
   function open(row) {

@@ -26,12 +26,16 @@ export function initMenu() {
   menu.addEventListener('click', (e) => {
     if (e.target.closest('[data-menu-link]')) setOpen(false)
   })
+  // the bar stays clickable above the overlay — its anchors must close the menu
+  document.querySelectorAll('.bar-mark, .bar-contact').forEach((a) =>
+    a.addEventListener('click', () => { if (open) setOpen(false) }))
   document.addEventListener('keydown', (e) => {
     if (!open) return
     if (e.key === 'Escape') setOpen(false)
     if (e.key === 'Tab') {
-      // simple trap between first and last focusable in the overlay
-      const focusables = [...menu.querySelectorAll('a')]
+      // trap includes the burger (lives in the z-65 bar, outside #menu) so the
+      // close control stays keyboard-reachable while the menu is open
+      const focusables = [toggle, ...menu.querySelectorAll('a')]
       const first = focusables[0]
       const last = focusables[focusables.length - 1]
       if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault() }

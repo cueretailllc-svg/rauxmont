@@ -11,6 +11,7 @@ export function runIntro() {
   }
   sessionStorage.setItem('rauxmont_intro', '1')
   el.classList.add('is-on')
+  el.removeAttribute('aria-hidden') // it contains the focusable SKIP button
   document.body.style.overflow = 'hidden'
 
   const counter = el.querySelector('[data-intro-counter]')

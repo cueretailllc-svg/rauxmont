@@ -6,7 +6,7 @@ export function initReveals() {
 
   for (const group of document.querySelectorAll('[data-reveal-group]')) {
     const kids = group.querySelectorAll('[data-reveal]')
-    const step = kids.length > 6 ? 0.03 : 0.1
+    const step = kids.length >= 6 ? 0.03 : 0.1
     kids.forEach((el, i) => el.style.setProperty('--reveal-delay', `${Math.min(i * step, 0.5)}s`))
   }
 
