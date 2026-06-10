@@ -31,7 +31,7 @@ export function buildArcs(tier, reduced) {
     const va = new THREE.Vector3(...a.xyz)
     const vb = new THREE.Vector3(...b.xyz)
     const angle = va.angleTo(vb)
-    const lift = 1 + 0.32 + 0.22 * (angle / Math.PI)
+    const lift = 1 + 0.2 + 0.18 * (angle / Math.PI)
     const c1 = va.clone().lerp(vb, 0.33).normalize().multiplyScalar(lift)
     const c2 = va.clone().lerp(vb, 0.66).normalize().multiplyScalar(lift)
     const curve = new THREE.CubicBezierCurve3(va, c1, c2, vb)

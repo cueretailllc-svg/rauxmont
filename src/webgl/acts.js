@@ -94,7 +94,9 @@ export function initActs(camera) {
       cur.pos.lerp(t.pos, snap ? 1 : k)
       cur.scale += (t.scale - cur.scale) * (snap ? 1 : k)
       cur.ink.lerp(best.ink, snap ? 1 : Math.min(k * 1.4, 1))
-      cur.alpha += (Math.min(bestW * 1.8, 1) * best.alphaMul - cur.alpha) * k
+      // hard floor at 25% overlap so the globe never ghosts over non-act sections
+      const vis = Math.min(Math.max((bestW - 0.25) * 2.2, 0), 1)
+      cur.alpha += (vis * best.alphaMul - cur.alpha) * k
       cur.arcMul += (best.arcMul - cur.arcMul) * k
       cur.alive = best.alive
       cur.activeId = best.id
