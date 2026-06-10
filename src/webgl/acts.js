@@ -46,10 +46,11 @@ export function initActs(camera) {
       const out = Math.min(Math.max(y / Math.max(d.height, 1), 0), 1) // 0→1 as hero scrolls away
       const h = halfH()
       return {
+        // mobile: low and right, under the text column, so copy stays readable
         pos: mobile
-          ? ndcToWorld(0, -0.42).add(new THREE.Vector3(0, -out * 0.5, 0))
+          ? ndcToWorld(0.25, -0.8).add(new THREE.Vector3(0, -out * 0.5, 0))
           : ndcToWorld(0.52, -0.08).add(new THREE.Vector3(0, -out * 0.55, 0)),
-        scale: h * (mobile ? 0.42 : 0.6),
+        scale: h * (mobile ? 0.5 : 0.6),
       }
     }
     if (d.id === 'network' && anchorRect) {
@@ -96,7 +97,9 @@ export function initActs(camera) {
       cur.ink.lerp(best.ink, snap ? 1 : Math.min(k * 1.4, 1))
       // hard floor at 25% overlap so the globe never ghosts over non-act sections
       const vis = Math.min(Math.max((bestW - 0.25) * 2.2, 0), 1)
-      cur.alpha += (vis * best.alphaMul - cur.alpha) * k
+      // mobile: globe is a watermark behind full-width text, never a competitor
+      const mobileDim = window.innerWidth < 768 ? 0.4 : 1
+      cur.alpha += (vis * best.alphaMul * mobileDim - cur.alpha) * k
       cur.arcMul += (best.arcMul - cur.arcMul) * k
       cur.alive = best.alive
       cur.activeId = best.id

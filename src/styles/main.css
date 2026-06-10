@@ -125,6 +125,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 .split { display: grid; grid-template-columns: 1fr; }
 .split .split-l, .split .split-r { padding: clamp(48px, 6vw, 96px) var(--pad-x); position: relative; z-index: 2; }
+@media (max-width: 767px) {
+  /* stacked columns: one shared gap, not two full paddings */
+  .split .split-l { padding-bottom: 32px; }
+  .split .split-r { padding-top: 32px; }
+}
 @media (min-width: 768px) {
   .split { grid-template-columns: repeat(12, 1fr); }
   .split-48 .split-l { grid-column: span 4; border-right: 1px solid var(--hairline-l); }
@@ -143,6 +148,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .split-48 .stack { font-size: clamp(24px, 10.6cqw, 52px); }
 
 .mini-rows { margin-top: clamp(28px, 4vw, 48px); }
+/* when rows lead a split column (contact layouts), align with the opposite column's top */
+.split-l > .mini-rows:first-child, .split-r > .mini-rows:first-child { margin-top: 0; }
 .mini-row {
   display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
   padding: 14px 0; border-top: 1px solid var(--hairline-l);
@@ -467,7 +474,7 @@ html.has-cursor .cursor { display: block; }
 /* ---------- contact ---------- */
 .sec-contact { min-height: 95vh; display: flex; align-items: center; }
 .sec-contact > .content { width: 100%; }
-.contact-h { color: var(--on-dark); margin-bottom: clamp(40px, 6vw, 80px); will-change: transform; max-width: 8em; }
+.contact-h { color: var(--on-dark); margin-bottom: clamp(32px, 5vw, 64px); will-change: transform; max-width: 8em; }
 .split-66 { margin-top: 16px; }
 .split-66 .split-l, .split-66 .split-r { padding-left: 0; padding-top: 0; }
 @media (min-width: 768px) { .split-66 .split-r { padding-right: 0; } }
@@ -485,7 +492,8 @@ html.has-cursor .cursor { display: block; }
 .form textarea { resize: vertical; }
 .form select { appearance: none; }
 .form .pill { align-self: flex-start; margin-top: 6px; }
-.form-note { font-size: 14px; color: inherit; opacity: 0.85; min-height: 1em; }
+.form-note { font-size: 14px; color: inherit; opacity: 0.85; }
+.form-note:empty { display: none; }
 .botcheck { position: absolute; left: -9999px; opacity: 0; }
 
 /* ---------- footer ---------- */
@@ -497,12 +505,13 @@ html.has-cursor .cursor { display: block; }
 .form-inline .news-label { flex: 1; min-width: 220px; }
 .foot-fine { font-size: 12.5px; color: var(--ink-70); margin-top: 14px; }
 .foot-fine a { text-decoration: underline; text-underline-offset: 3px; }
-.foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; }
 .foot-col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
 .foot-col .mono-label { margin-bottom: 8px; }
 .foot-col a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot-legal { display: grid; gap: 14px; padding-top: 28px; padding-bottom: 28px; border-top: 1px solid var(--hairline-l); }
 .foot-legal p { font-size: 12.5px; line-height: 1.6; color: var(--ink-70); max-width: 75em; }
+@media (max-width: 767px) { .foot-legal p { font-size: 13px; } }
 .foot-base {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
   padding-top: 22px; padding-bottom: 26px; border-top: 1px solid var(--hairline-l);
