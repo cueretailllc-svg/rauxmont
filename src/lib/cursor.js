@@ -33,6 +33,8 @@ export function initCursor() {
     angle += dt * 0.9
     dot.style.transform =
       `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${angle}rad) scale(${scale})`
-    dot.classList.toggle('on-dark', document.documentElement.dataset.theme === 'dark')
+    // paper cursor over dark sections AND over the maroon menu overlay
+    dot.classList.toggle('on-dark',
+      document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('menu-open'))
   })
 }

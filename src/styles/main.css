@@ -19,7 +19,7 @@
   --hairline-d: rgba(255, 255, 255, 0.14);
   --foot: #eeedea;
   --radius-pill: 64px;
-  --font-display: "Host Grotesk", "Helvetica Neue", sans-serif;
+  --font-display: "Archivo", "Helvetica Neue", sans-serif;
   --font-body: "Instrument Sans", "Helvetica Neue", sans-serif;
   --font-label: "Geist", "SF Mono", monospace;
   --font-serif: "DM Serif Text", Georgia, serif;
@@ -68,10 +68,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 /* ---------- type roles ---------- */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
 }
 /* no widows in multi-line headings (stacked .line spans are unaffected) */
 .statement, .statement-line, .sec-head .display, .faq-t, .card-title { text-wrap: balance; }
@@ -405,12 +405,6 @@ html.has-cursor .cursor { display: block; }
   border-radius: var(--radius-pill); color: var(--ink-65);
 }
 
-/* five-cell platform grid: cells 1-4 in 2x2, cell 5 spans full width */
-@media (min-width: 768px) {
-  .cells-5 .cell:nth-last-child(-n + 2) { border-bottom: 1px solid var(--hairline-l); }
-  .cells-5 .cell:last-child { grid-column: 1 / -1; border-bottom: 0; border-right: 0; }
-}
-
 /* dark variant (thesis cards on maroon) */
 .cards-dark { border-top-color: var(--hairline-d); }
 .cards-dark .cell { border-bottom-color: var(--hairline-d); }
@@ -425,19 +419,6 @@ html.has-cursor .cursor { display: block; }
   padding-bottom: clamp(64px, 9vw, 130px);
 }
 .statement-line { max-width: 17em; }
-
-/* ---------- perspectives ---------- */
-.quotes { position: relative; z-index: 2; border-top: 1px solid var(--hairline-l); }
-.quote {
-  display: grid; grid-template-columns: 1fr; gap: 16px;
-  /* 64px max is a sanctioned exception: quotes are editorial moments, airier than card grids */
-  padding: clamp(32px, 4.5vw, 64px) var(--pad-x);
-  border-bottom: 1px solid var(--hairline-l);
-}
-.quote:last-child { border-bottom: 0; }
-@media (min-width: 768px) { .quote { grid-template-columns: 8fr 1fr 3fr; } }
-.quote blockquote { font-size: clamp(19px, 2vw, 28px); line-height: 1.4; letter-spacing: -0.01em; }
-.quote figcaption { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-70); grid-column: -2; }
 
 /* ---------- faq ---------- */
 .faq { position: relative; z-index: 2; border-top: 1px solid var(--hairline-l); }
@@ -477,17 +458,16 @@ html.has-cursor .cursor { display: block; }
 }
 
 /* ---------- contact ---------- */
-.sec-contact { min-height: 95vh; display: flex; align-items: center; }
 .sec-contact > .content { width: 100%; }
-.contact-h { color: var(--on-dark); margin-bottom: clamp(32px, 5vw, 64px); will-change: transform; max-width: 8em; }
+.contact-h { color: var(--on-dark); margin-bottom: clamp(32px, 5vw, 64px); will-change: transform; max-width: 8em; font-size: clamp(48px, 8.5vw, 120px); }
 .split-66 .split-l, .split-66 .split-r { padding-left: 0; padding-top: 0; }
 @media (min-width: 768px) { .split-66 .split-r { padding-right: 0; } }
 
 /* ---------- forms ---------- */
-.form { display: flex; flex-direction: column; gap: 22px; max-width: 520px; }
-.form label { display: flex; flex-direction: column; gap: 9px; }
+.form { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+.form label { display: flex; flex-direction: column; gap: 6px; }
 .form input, .form textarea, .form select {
-  font: inherit; font-size: 16px; color: inherit;
+  font: inherit; font-size: 16px; line-height: 1.3; color: inherit;
   background: transparent; border: 0; border-bottom: 1px solid var(--hairline-l);
   border-radius: 0; padding: 8px 0; outline-offset: 6px;
 }
@@ -568,7 +548,9 @@ html.has-cursor .cursor { display: block; }
 /* 99% not 100%: a zero-area clip makes IntersectionObserver never fire (Chromium) */
 .reveal-wipe[data-reveal] { transform: none; clip-path: inset(0 99% 0 0); }
 .reveal-wipe[data-reveal].is-in {
-  clip-path: inset(0 0 0 0);
+  /* negative inset at rest: serif descenders/ascenders overflow the 0.94 line
+     box and inset(0) would clip them (the hidden "g" in "growth.") */
+  clip-path: inset(-0.4em -0.4em -0.45em 0);
   transition: clip-path 0.7s var(--ease-wipe), opacity 0.4s linear;
   transition-delay: var(--reveal-delay, 0s);
 }
