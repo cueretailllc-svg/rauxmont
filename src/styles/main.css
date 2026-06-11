@@ -93,6 +93,29 @@ html[data-font="space"] .display em.serif {
   font-weight: 300; font-size: 1em; letter-spacing: inherit;
 }
 html[data-font] .menu-list a:hover span { font-family: inherit; font-style: inherit; text-transform: inherit; }
+
+/* round 2 candidates — all on the winning "pure" accent pattern
+   (?font=switzer|cabinet|general|clash|geist) */
+html[data-font="switzer"] { --font-display: "Switzer", "Helvetica Neue", sans-serif; }
+html[data-font="switzer"] .display { font-weight: 500; letter-spacing: -0.025em; }
+html[data-font="cabinet"] { --font-display: "Cabinet Grotesk", "Helvetica Neue", sans-serif; }
+html[data-font="cabinet"] .display { font-weight: 700; letter-spacing: -0.02em; }
+html[data-font="general"] { --font-display: "General Sans", "Helvetica Neue", sans-serif; }
+html[data-font="general"] .display { font-weight: 600; letter-spacing: -0.03em; }
+html[data-font="clash"] { --font-display: "Clash Grotesk", "Helvetica Neue", sans-serif; }
+html[data-font="clash"] .display { font-weight: 600; letter-spacing: -0.01em; }
+html[data-font="geist"] { --font-display: "Geist", "Helvetica Neue", sans-serif; }
+html[data-font="geist"] .display { font-weight: 600; letter-spacing: -0.03em; }
+html[data-font="switzer"] .display em.serif,
+html[data-font="cabinet"] .display em.serif,
+html[data-font="general"] .display em.serif,
+html[data-font="clash"] .display em.serif,
+html[data-font="geist"] .display em.serif {
+  font-family: var(--font-display); font-style: normal; text-transform: uppercase;
+  font-size: 1em; letter-spacing: inherit; font-weight: 300;
+}
+html[data-font="cabinet"] .display em.serif,
+html[data-font="general"] .display em.serif { font-weight: 400; }
 .display .serif, .serif { font-family: var(--font-serif); }
 .display em.serif {
   font-style: italic; text-transform: lowercase;
