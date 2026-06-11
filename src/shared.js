@@ -12,9 +12,6 @@ export function initShared() {
   if (document.body.hasAttribute('data-dark-page')) {
     document.documentElement.dataset.theme = 'dark'
   }
-  // font-variant comparison: /?font=pure|serifcaps|space (see main.css variants)
-  const font = new URLSearchParams(location.search).get('font')
-  if (font) document.documentElement.dataset.font = font
   initReveals()
   initParallax()
   initCountups()

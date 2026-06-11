@@ -19,7 +19,7 @@
   --hairline-d: rgba(255, 255, 255, 0.14);
   --foot: #eeedea;
   --radius-pill: 64px;
-  --font-display: "Archivo", "Helvetica Neue", sans-serif;
+  --font-display: "Switzer", "Helvetica Neue", sans-serif;
   --font-body: "Instrument Sans", "Helvetica Neue", sans-serif;
   --font-label: "Geist", "SF Mono", monospace;
   --font-serif: "DM Serif Text", Georgia, serif;
@@ -71,55 +71,17 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   font-family: var(--font-display);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 0.96;
 }
 /* no widows in multi-line headings (stacked .line spans are unaffected) */
 .statement, .statement-line, .sec-head .display, .faq-t, .card-title { text-wrap: balance; }
 
-/* ---------- font variants (compare via ?font=pure|serifcaps|space) ----------
-   addresses: italic serif accent rendering smaller than the caps titles */
-html[data-font="pure"] .display em.serif {
-  font-family: var(--font-display); font-style: normal; text-transform: uppercase;
-  font-weight: 400; font-size: 1em; letter-spacing: inherit;
-}
-html[data-font="serifcaps"] .display em.serif {
-  font-style: normal; text-transform: uppercase; font-size: 0.98em; letter-spacing: -0.01em;
-}
-html[data-font="space"] { --font-display: "Space Grotesk", "Helvetica Neue", sans-serif; }
-html[data-font="space"] .display { letter-spacing: -0.02em; }
-html[data-font="space"] .display em.serif {
-  font-family: var(--font-display); font-style: normal; text-transform: uppercase;
-  font-weight: 300; font-size: 1em; letter-spacing: inherit;
-}
-html[data-font] .menu-list a:hover span { font-family: inherit; font-style: inherit; text-transform: inherit; }
-
-/* round 2 candidates — all on the winning "pure" accent pattern
-   (?font=switzer|cabinet|general|clash|geist) */
-html[data-font="switzer"] { --font-display: "Switzer", "Helvetica Neue", sans-serif; }
-html[data-font="switzer"] .display { font-weight: 500; letter-spacing: -0.025em; }
-html[data-font="cabinet"] { --font-display: "Cabinet Grotesk", "Helvetica Neue", sans-serif; }
-html[data-font="cabinet"] .display { font-weight: 700; letter-spacing: -0.02em; }
-html[data-font="general"] { --font-display: "General Sans", "Helvetica Neue", sans-serif; }
-html[data-font="general"] .display { font-weight: 600; letter-spacing: -0.03em; }
-html[data-font="clash"] { --font-display: "Clash Grotesk", "Helvetica Neue", sans-serif; }
-html[data-font="clash"] .display { font-weight: 600; letter-spacing: -0.01em; }
-html[data-font="geist"] { --font-display: "Geist", "Helvetica Neue", sans-serif; }
-html[data-font="geist"] .display { font-weight: 600; letter-spacing: -0.03em; }
-html[data-font="switzer"] .display em.serif,
-html[data-font="cabinet"] .display em.serif,
-html[data-font="general"] .display em.serif,
-html[data-font="clash"] .display em.serif,
-html[data-font="geist"] .display em.serif {
+.serif { font-family: var(--font-serif); }
+/* accent words: same family, lighter weight, full cap height — no italics */
+.display em.serif {
   font-family: var(--font-display); font-style: normal; text-transform: uppercase;
   font-size: 1em; letter-spacing: inherit; font-weight: 300;
-}
-html[data-font="cabinet"] .display em.serif,
-html[data-font="general"] .display em.serif { font-weight: 400; }
-.display .serif, .serif { font-family: var(--font-serif); }
-.display em.serif {
-  font-style: italic; text-transform: lowercase;
-  letter-spacing: -0.02em; font-size: 0.92em;
 }
 .hero-h1 { font-size: clamp(40px, 6.6vw, 100px); }
 .display-xl { font-size: clamp(52px, 9vw, 150px); }
@@ -296,7 +258,7 @@ body.menu-open .bar .bar-spy { color: var(--on-dark-60); }
 }
 .menu.is-open .menu-list a { opacity: 1; transform: none; }
 .menu-list a i { font-family: var(--font-label); font-style: normal; font-size: 12px; letter-spacing: 0.2em; color: var(--on-dark-60); }
-.menu-list a:hover span { font-family: var(--font-serif); font-style: italic; text-transform: lowercase; }
+.menu-list a:hover span { opacity: 0.55; }
 .menu-foot { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: clamp(28px, 5vh, 48px); }
 .menu-foot a { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.15em; color: var(--on-dark-60); }
 .menu-foot a:hover { color: var(--on-dark); }
