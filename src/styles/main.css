@@ -307,7 +307,7 @@ body.menu-open .bar .bar-spy { color: var(--on-dark-60); }
   display: none;
 }
 html.has-cursor .cursor { display: block; }
-.cursor.on-dark { background: var(--paper); }
+.cursor.on-dark { background: var(--on-dark); }
 
 /* ---------- hero ---------- */
 .hero { min-height: 100vh; display: flex; align-items: stretch; background: var(--paper); }
