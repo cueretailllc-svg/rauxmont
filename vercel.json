@@ -3,6 +3,9 @@
   "buildCommand": "vite build",
   "installCommand": "npm install",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": false
+  },
   "rewrites": [
     { "source": "/investor-login", "destination": "/investor-login.html" },
     { "source": "/portal", "destination": "/portal.html" },
