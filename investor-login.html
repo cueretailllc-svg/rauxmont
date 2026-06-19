@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Login — Rauxmont Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/portal.css" />
+</head>
+<body data-step="account">
+  <header class="topbar">
+    <a class="brand" href="/">Rauxmont Capital</a>
+    <div class="topbar-rule"><span>Investor Access</span></div>
+  </header>
+
+  <main class="page">
+    <section class="shell">
+      <div>
+        <h1>Request access to private-market <em>opportunities.</em></h1>
+        <p class="copy">Create an account with your name and email, verify using a six-digit code, then complete a short self-accreditation screen. Rauxmont reviews access requests before showing live deals.</p>
+        <div class="demo-jump" aria-label="Preview shortcuts">
+          <button type="button" data-demo-step="account">Account</button>
+          <button type="button" data-demo-step="code">Code</button>
+          <button type="button" data-demo-step="self-accredit">Self-accredit</button>
+          <button type="button" data-demo-step="pending">Pending</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="steps">
+          <div class="step active" data-step-pill="account">01 Account</div>
+          <div class="step" data-step-pill="code">02 Code</div>
+          <div class="step" data-step-pill="self-accredit">03 Self-accredit</div>
+          <div class="step" data-step-pill="pending">04 Review</div>
+        </div>
+
+        <div class="panel" data-step-panel="account">
+          <div class="mode-toggle">
+            <button type="button" class="mode-btn active" id="mode-signup">Create account</button>
+            <button type="button" class="mode-btn" id="mode-signin">Sign in</button>
+          </div>
+          <div class="terms-update-notice" id="terms-update-notice" hidden>Our <a href="/terms.html" target="_blank">Terms of Service</a> and <a href="/privacy-policy.html" target="_blank">Privacy Policy</a> were updated June 14, 2026 — you'll be asked to re-accept when you sign in.</div>
+          <p class="sub" id="account-sub">No password required. Every login uses a new single-use six-digit code emailed to you.</p>
+          <form class="form" id="account-form">
+            <div class="grid-2" id="name-fields">
+              <label class="field"><span>First name</span><input name="firstName" type="text" autocomplete="given-name" /></label>
+              <label class="field"><span>Last name</span><input name="lastName" type="text" autocomplete="family-name" /></label>
+            </div>
+            <label class="field"><span>Email address</span><input name="email" id="email-input" type="email" autocomplete="email" required /></label>
+            <label class="check" id="remember-check" style="display:none"><input type="checkbox" id="remember-checkbox" /> Remember my email on this device</label>
+            <label class="check" id="terms-check"><input type="checkbox" id="terms-checkbox" /><span>I agree to Rauxmont’s <a href="/terms.html" target="_blank">Terms</a>, <a href="/privacy-policy.html" target="_blank">Privacy Policy</a>, and electronic communications.</span></label>
+            <button class="primary" type="submit" id="account-submit">Email me a 6-digit code →</button>
+          </form>
+        </div>
+
+        <div class="panel" data-step-panel="code" hidden>
+          <h2>Verify email.</h2>
+          <p class="sub">Enter the six-digit numeric code sent to <strong id="code-email">your email</strong>. Codes expire after 10 minutes.</p>
+          <form class="form" id="code-form">
+            <label class="field"><span>Six-digit code</span><input name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="481927" required /></label>
+            <button class="primary" type="submit">Verify email →</button>
+          </form>
+          <ul class="security-list">
+            <li>Single-use code</li>
+            <li>Numeric only</li>
+            <li>10-minute expiry</li>
+            <li>Rate-limited by email and IP</li>
+            <li>Stored hashed server-side, never plaintext</li>
+          </ul>
+        </div>
+
+        <div class="panel" data-step-panel="self-accredit" hidden>
+          <h2>Self-accreditation.</h2>
+          <p class="sub">Select the category that applies. Seed Labs may still require formal onboarding or verification before any investment.</p>
+          <form class="form" id="self-accredit-form">
+            <div id="accreditation-options" class="form"></div>
+            <label class="check"><input type="checkbox" name="certified" required /> I certify that the selected category is accurate.</label>
+            <label class="check"><input type="checkbox" name="riskAcknowledged" required /> I understand private investments are speculative and illiquid and may involve loss of capital.</label>
+            <label class="check"><input type="checkbox" name="seedlabsAcknowledged" required /> I understand Seed Labs onboarding may still be required before investing.</label>
+            <button class="primary" type="submit">Submit self-certification →</button>
+          </form>
+        </div>
+
+        <div class="panel" data-step-panel="pending" hidden>
+          <h2>Access request received.</h2>
+          <p class="sub">Thank you for completing investor eligibility. Rauxmont reviews access requests before showing live opportunities. If approved, you’ll receive an email when your investor portal is ready.</p>
+          <div class="status-list">
+            <div class="status-row"><span>Email</span><strong>Verified</strong></div>
+            <div class="status-row"><span>Self-certification</span><strong>Submitted</strong></div>
+            <div class="status-row"><span>Portal access</span><strong>Pending Rauxmont review</strong></div>
+            <div class="status-row"><span>Seed Labs</span><strong>May be required before investment</strong></div>
+          </div>
+        </div>
+
+        <div class="panel" data-step-panel="unavailable" hidden>
+          <h2>Unable to proceed.</h2>
+          <p class="sub">Based on the selected self-certification response, we cannot provide portal access at this time.</p>
+          <button class="secondary" type="button" data-demo-step="self-accredit">Update self-certification</button>
+        </div>
+
+        <p class="message" id="message" hidden></p>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/src/portal/investor-login.js"></script>
+</body>
+</html>

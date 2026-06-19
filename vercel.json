@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/investor-login", "destination": "/investor-login.html" },
+    { "source": "/portal", "destination": "/portal.html" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}

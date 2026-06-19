@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — Rauxmont Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Rauxmont Capital</a>
+    <div class="topbar-rule"><span>Admin Console</span></div>
+    <nav class="admin-tabs">
+      <a href="/admin.html" class="admin-tab active">Investor Requests</a>
+      <a href="/portal.html" class="admin-tab">Deals</a>
+    </nav>
+    <div class="admin-chip"><span id="admin-email">Loading…</span><strong id="admin-role">Admin</strong></div>
+  </header>
+
+  <main class="page admin-page">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">Admin approval console</p>
+        <h1>Review investor access <em>requests.</em></h1>
+      </div>
+      <article class="card metric-card">
+        <div class="metric-grid">
+          <div class="metric"><span>Pending</span><strong id="metric-pending">—</strong><small>Awaiting review</small></div>
+          <div class="metric"><span>Approved</span><strong id="metric-approved">—</strong><small>Portal access granted</small></div>
+          <div class="metric"><span>Denied</span><strong id="metric-denied">—</strong><small>Not approved</small></div>
+        </div>
+      </article>
+    </section>
+
+    <p class="message admin-banner" id="admin-banner" hidden></p>
+
+    <section class="admin-layout">
+      <aside class="admin-pane">
+        <div class="pane-head">
+          <h2>Investor requests</h2>
+          <div class="tabs"><span class="tab active">Pending</span><span class="tab">Approved</span><span class="tab">Denied</span></div>
+        </div>
+        <div class="request-list" id="request-list"></div>
+      </aside>
+
+      <section class="admin-pane">
+        <div class="pane-head">
+          <h2>Review request</h2>
+          <span class="pill" id="detail-status">Pending review</span>
+        </div>
+        <div class="review-detail">
+          <h3 id="detail-name">Loading…</h3>
+          <p class="sub">Submitted investor access request after email verification and accredited investor self-certification.</p>
+
+          <div class="info-grid">
+            <div class="info"><span>Email</span><strong id="detail-email">—</strong></div>
+            <div class="info"><span>Email verified</span><strong id="detail-verified">—</strong></div>
+            <div class="info"><span>Terms / privacy</span><strong>Accepted</strong></div>
+            <div class="info"><span>Risk acknowledgement</span><strong>Accepted</strong></div>
+          </div>
+
+          <p class="section-label">Selected accreditation option</p>
+          <div class="accreditation-box" id="detail-accreditation">—</div>
+
+          <p class="section-label">Internal admin notes</p>
+          <textarea id="notes" rows="5" placeholder="Add internal notes for Rauxmont only…"></textarea>
+
+          <div class="admin-actions">
+            <button class="primary" id="approve" type="button">Approve portal access</button>
+            <button class="danger" id="deny" type="button">Deny</button>
+            <button class="secondary" id="more-info" type="button">Request more info</button>
+          </div>
+
+          <p class="role-note"><strong>Admin rule:</strong> Rohan and Kieran can approve or deny investor access. Only a super admin can add/remove admin accounts. Every decision is written to the audit log.</p>
+
+          <p class="section-label">Audit trail</p>
+          <div class="audit" id="audit"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="portal-section investor-directory">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mailing list</p>
+          <h2>Investor directory.</h2>
+        </div>
+        <div class="directory-controls">
+          <input type="search" id="directory-search" placeholder="Search name or email…" autocomplete="off" />
+          <select id="directory-filter">
+            <option value="approved_for_portal">Approved investors</option>
+            <option value="pending_review">Pending review</option>
+            <option value="denied">Denied</option>
+            <option value="">All investors</option>
+          </select>
+          <button class="secondary" id="export-csv-btn" type="button">Export CSV ↓</button>
+        </div>
+      </div>
+      <div class="directory-table-wrap">
+        <table class="directory-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Joined</th><th>Last login</th></tr></thead>
+          <tbody id="directory-body"></tbody>
+        </table>
+      </div>
+      <p class="directory-count" id="directory-count"></p>
+    </section>
+  </main>
+
+  <!-- Session timeout prompt — appears in the final 5 minutes of the session -->
+  <div class="session-modal" id="session-modal" style="display:none">
+    <div class="session-modal-card">
+      <p class="eyebrow">Session timeout</p>
+      <h2>Your session is about to expire.</h2>
+      <p class="sub">For your security you'll be signed out automatically in</p>
+      <div class="session-timer" id="session-countdown">5:00</div>
+      <button class="primary" type="button" id="session-stay">I'm still here</button>
+      <p class="session-note">Keeps you signed in for another 30 minutes.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/portal/admin.js"></script>
+</body>
+</html>

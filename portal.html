@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Portal — Rauxmont Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Rauxmont Capital</a>
+    <div class="topbar-rule"><span>Investor Portal</span></div>
+    <nav class="admin-tabs" id="admin-tabs" hidden>
+      <a href="/admin.html" class="admin-tab">Investor Requests</a>
+      <a href="/portal.html" class="admin-tab active">Deals</a>
+    </nav>
+    <div class="admin-chip"><span id="portal-email">Loading…</span><strong>Approved</strong></div>
+  </header>
+
+  <main class="page portal-page">
+    <section class="portal-hero">
+      <div>
+        <p class="eyebrow">Approved investor portal</p>
+        <h1>Review current private-market <em>opportunities.</em></h1>
+        <p class="copy">Participation remains subject to allocation availability, eligibility, final documentation, and Seed Labs onboarding.</p>
+      </div>
+      <article class="card status-card">
+        <h2>Investor access approved.</h2>
+        <p class="sub">You may review opportunities made available to your account. Some opportunities may require additional materials approval before full details are released.</p>
+        <div class="status-list">
+          <div class="status-row"><span>Email</span><strong>Verified</strong></div>
+          <div class="status-row"><span>Self-certification</span><strong>Submitted</strong></div>
+          <div class="status-row"><span>Portal access</span><strong>Approved by Rauxmont</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <p class="message admin-banner" id="portal-banner" hidden></p>
+
+    <section class="portal-section your-investments" id="your-investments" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Your investments.</h2>
+        </div>
+        <p>Positions held through Rauxmont-arranged SPVs. Figures are shown for your reference; your subscription documents remain the official record.</p>
+      </div>
+      <div class="investments-grid" id="investments-grid"></div>
+    </section>
+
+    <section class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Current opportunities.</h2>
+        </div>
+        <p>Rauxmont shares select late-stage private-company opportunities with approved investors. Materials access and allocation are not guaranteed.</p>
+      </div>
+      <div class="deal-grid" id="deal-grid"></div>
+    </section>
+
+    <section class="portal-section closed-deals-section" id="closed-deals-section" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Admin only</p>
+          <h2>Closed deals.</h2>
+        </div>
+        <p>Funded SPVs, hidden from investors. Open one to review or edit it, and preview each investor's perspective.</p>
+      </div>
+      <div class="deal-grid" id="closed-deal-grid"></div>
+    </section>
+
+    <section class="portal-section how-it-works">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Process</p>
+          <h2>How participation works.</h2>
+        </div>
+      </div>
+      <div class="process-grid">
+        <div><span>01</span><strong>Review opportunity</strong><p>Read the high-level opportunity card and availability status.</p></div>
+        <div><span>02</span><strong>Request materials</strong><p>Ask Rauxmont for full materials or indicate interest for closing opportunities.</p></div>
+        <div><span>03</span><strong>Seed Labs onboarding</strong><p>Complete any required subscription, KYC, accreditation, and funding process through Seed Labs.</p></div>
+        <div><span>04</span><strong>Finalize participation</strong><p>Participation remains subject to allocation, eligibility, docs, and closing timeline.</p></div>
+      </div>
+    </section>
+
+    <section class="notice-box">
+      <strong>Important notices.</strong>
+      <p>Private investments are speculative, illiquid, and involve risk, including possible loss of capital. Rauxmont does not guarantee access, allocation, or investment outcomes. Materials are provided for informational purposes only and are subject to eligibility, confidentiality, and availability.</p>
+    </section>
+  </main>
+
+  <!-- Terms gate — shown when terms have been updated and user hasn't re-accepted -->
+  <div class="terms-gate" id="terms-gate" style="display:none">
+    <div class="terms-gate-card">
+      <p class="eyebrow">Action required</p>
+      <h2>Updated terms &amp; privacy policy.</h2>
+      <p class="sub">Our <a href="/terms.html" target="_blank">Terms of Service</a> and <a href="/privacy-policy.html" target="_blank">Privacy Policy</a> were updated on June 14, 2026. Please review and re-accept to continue using the investor portal.</p>
+      <label class="check" style="margin-top:1.5rem">
+        <input type="checkbox" id="terms-gate-checkbox" />
+        I have read and agree to the updated Terms of Service, Privacy Policy, and consent to electronic communications.
+      </label>
+      <button class="primary" type="button" id="terms-gate-accept" style="margin-top:1rem;width:100%">Continue to portal →</button>
+      <p class="message" id="terms-gate-message" hidden style="margin-top:1rem"></p>
+    </div>
+  </div>
+
+  <!-- Session timeout prompt — appears in the final 5 minutes of the session -->
+  <div class="session-modal" id="session-modal" style="display:none">
+    <div class="session-modal-card">
+      <p class="eyebrow">Session timeout</p>
+      <h2>Your session is about to expire.</h2>
+      <p class="sub">For your security you'll be signed out automatically in</p>
+      <div class="session-timer" id="session-countdown">5:00</div>
+      <button class="primary" type="button" id="session-stay">I'm still here</button>
+      <p class="session-note">Keeps you signed in for another 30 minutes.</p>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="deal-drawer" id="drawer" aria-live="polite">
+
+    <!-- view mode -->
+    <div id="drawer-view">
+      <div class="drawer-topbar">
+        <button class="drawer-close" type="button" id="drawer-close-button">← Close</button>
+        <button class="secondary drawer-edit-btn" type="button" id="drawer-edit-btn" style="display:none">Edit deal</button>
+      </div>
+
+      <!-- admin only: preview the deal from a chosen investor's perspective -->
+      <div class="perspective-bar" id="perspective-bar" style="display:none">
+        <label class="label" for="perspective-select">View as investor</label>
+        <select id="perspective-select"></select>
+      </div>
+      <div class="perspective-position" id="perspective-position" style="display:none"></div>
+
+      <div class="drawer-company-row">
+        <img class="drawer-logo" id="drawer-logo" src="" alt="" onerror="this.style.display='none'" style="display:none">
+        <div>
+          <span class="pill" id="drawer-status">Live</span>
+          <h2 id="drawer-title">—</h2>
+        </div>
+      </div>
+      <p class="drawer-summary" id="drawer-summary">—</p>
+      <div class="drawer-section">
+        <p class="section-label">Overview</p>
+        <div class="info-grid">
+          <div class="info"><span>Sector</span><strong id="drawer-sector">—</strong></div>
+          <div class="info"><span>Type</span><strong id="drawer-type">—</strong></div>
+          <div class="info"><span>Minimum check</span><strong id="drawer-minimum">—</strong></div>
+          <div class="info"><span>Target close</span><strong id="drawer-close-date">—</strong></div>
+        </div>
+      </div>
+      <div class="drawer-section" id="drawer-terms-section" style="display:none">
+        <p class="section-label">Pricing</p>
+        <div class="info-grid" id="drawer-pricing-grid"></div>
+        <p class="section-label" id="drawer-share-class-label" style="display:none">Share class</p>
+        <p id="drawer-share-class" style="display:none">—</p>
+        <p class="section-label">Deal structure</p>
+        <ul class="terms-list" id="drawer-structure"></ul>
+      </div>
+      <button class="primary drawer-cta-btn" type="button" id="drawer-cta">Request materials</button>
+      <p class="role-note" id="drawer-role-note"><strong>Note:</strong> Materials access and allocation are not guaranteed. Investment workflow and subscription documents are handled through Seed Labs where applicable.</p>
+    </div>
+
+    <!-- edit mode (admin only) -->
+    <div id="drawer-edit" style="display:none">
+      <div class="drawer-topbar">
+        <button class="drawer-close" type="button" id="edit-cancel-btn">← Cancel</button>
+        <button class="primary" type="button" id="edit-save-btn">Save changes</button>
+      </div>
+      <h3 class="edit-heading" id="edit-heading">Edit deal</h3>
+      <div class="form">
+        <label class="field"><span>Title</span><input type="text" id="edit-title"></label>
+        <label class="field"><span>Teaser summary</span><textarea id="edit-summary" rows="3"></textarea></label>
+        <label class="field"><span>Logo domain (e.g. polymarket.com)</span><input type="text" id="edit-logo-domain" placeholder="company.com"></label>
+        <div class="grid-2">
+          <label class="field"><span>Sector</span><input type="text" id="edit-sector"></label>
+          <label class="field"><span>Type</span>
+            <select id="edit-type"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="both">Both</option></select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Minimum check ($)</span><input type="number" id="edit-minimum"></label>
+          <label class="field"><span>Target close date</span><input type="date" id="edit-close-date"></label>
+        </div>
+        <label class="field"><span>Status</span>
+          <select id="edit-status">
+            <option value="live">Live</option>
+            <option value="closing_soon">Closing soon</option>
+            <option value="closed">Closed</option>
+            <option value="draft">Draft (hidden)</option>
+          </select>
+        </label>
+        <p class="section-label" style="margin-top:8px">Deal terms</p>
+        <label class="field"><span>Share class</span><input type="text" id="edit-share-class"></label>
+        <div class="grid-2">
+          <label class="field"><span>Full block PPS ($)</span><input type="number" step="0.01" id="edit-pps-block"></label>
+          <label class="field"><span>Full block size ($M)</span><input type="number" step="0.1" id="edit-block-size"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Smaller chunks PPS ($)</span><input type="number" step="0.01" id="edit-pps-small"></label>
+          <label class="field"><span>Last round PPS ($)</span><input type="number" step="0.01" id="edit-pps-last"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Last round valuation</span><input type="text" id="edit-valuation" placeholder="e.g. $14.1B post-money"></label>
+          <label class="field"><span>Premium to last round</span><input type="text" id="edit-premium" placeholder="e.g. ~9%"></label>
+        </div>
+        <label class="field"><span>Deal structure (one term per line)</span><textarea id="edit-structure" rows="7" placeholder="Direct cap table placement&#10;No transfer restrictions&#10;No ROFR"></textarea></label>
+      </div>
+      <div class="edit-danger-zone" id="edit-danger-zone">
+        <p class="section-label">Danger zone</p>
+        <p class="danger-note">Permanently removes this deal and every investor interest, materials request, and recorded investment tied to it. This cannot be undone.</p>
+        <button class="danger" type="button" id="edit-delete-btn">Remove deal</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <script type="module" src="/src/portal/portal.js"></script>
+</body>
+</html>
